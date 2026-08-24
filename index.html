@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>laska069 — Developer / Automation</title>
+<meta name="description" content="laska069 — Telegram bots, automation, AI solutions and digital products.">
+<meta name="theme-color" content="#050505">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap');
+
+:root{
+ --bg:#050505;--panel:#0a0a0a;--panel2:#0e0e0e;--text:#eee;--muted:#666;
+ --dim:#292929;--border:#191919;--acid:#b8ff00;--purple:#7c5cff;
+ --max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"JetBrains Mono",monospace;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.025;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:4px 4px}
+::selection{background:var(--acid);color:#000}
+a{color:inherit}
+
+nav{position:fixed;z-index:100;top:0;left:0;width:100%;height:70px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:rgba(5,5,5,.78);backdrop-filter:blur(16px);border-bottom:1px solid #151515}
+.logo{text-decoration:none;color:var(--acid);font-weight:800;font-size:16px}
+.logo:before{content:">";color:#444;margin-right:7px}
+.nav{display:flex;gap:28px;list-style:none}
+.nav a{font-size:9px;color:#666;text-decoration:none;transition:.2s}
+.nav a:hover{color:var(--acid)}
+
+section{width:min(var(--max),88%);margin:auto;padding:115px 0}
+.hero{width:100%;min-height:100vh;padding:150px 6% 100px;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:65px 65px;mask-image:linear-gradient(#000,transparent 90%)}
+.hero-content{position:relative;z-index:2;width:min(1000px,100%)}
+.status{display:inline-flex;gap:9px;align-items:center;padding:8px 11px;border:1px solid #202020;color:#666;font-size:9px;margin-bottom:28px}
+.dot{width:6px;height:6px;background:var(--acid);box-shadow:0 0 12px var(--acid);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+h1{font-size:clamp(70px,13vw,165px);line-height:.78;letter-spacing:-10px;margin-bottom:38px}
+h1 span,.acid{color:var(--acid)}
+.hero p{max-width:700px;color:#666;font-size:11px;line-height:2;margin-bottom:32px}
+.hero p b{color:#aaa}
+.buttons{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:0 17px;border:1px solid #252525;background:#090909;color:#777;text-decoration:none;font-size:9px;font-weight:800;transition:.25s}
+.btn:hover{border-color:var(--acid);color:#000;background:var(--acid);box-shadow:0 0 30px rgba(184,255,0,.12)}
+.btn.primary{background:var(--acid);border-color:var(--acid);color:#000}
+.btn.primary:hover{background:#fff;border-color:#fff}
+
+.section-head{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--border);padding-bottom:17px;margin-bottom:38px}
+.num{font-size:9px;color:var(--acid);margin-bottom:8px}
+.title{font-size:clamp(32px,5vw,58px);letter-spacing:-4px}
+.sub{font-size:8px;color:#444}
+
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+.service{background:var(--bg);padding:30px;min-height:230px;position:relative;transition:.3s}
+.service:hover{background:var(--panel2)}
+.service i{font-style:normal;color:var(--acid);font-size:26px}
+.service h3{font-size:13px;margin:24px 0 12px}
+.service p{font-size:9px;line-height:1.9;color:#626262}
+
+.featured{border:1px solid #202020;background:linear-gradient(145deg,#0b0b0b,#070707);overflow:hidden}
+.featured-top{display:grid;grid-template-columns:.85fr 1.15fr;gap:35px;align-items:center;padding:42px}
+.featured-copy .eyebrow{font-size:9px;color:var(--acid);margin-bottom:15px}
+.featured-copy h3{font-size:clamp(42px,6vw,75px);letter-spacing:-6px;line-height:.85}
+.featured-copy h3 span{color:#fff}
+.featured-copy .desc{color:#666;font-size:10px;line-height:1.9;margin:22px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #1b1b1b;border-bottom:1px solid #1b1b1b;margin:25px 0}
+.stat{padding:17px 10px;border-right:1px solid #1b1b1b}
+.stat:last-child{border-right:0}
+.stat strong{display:block;color:#eee;font-size:20px;letter-spacing:-2px}
+.stat span{color:#4d4d4d;font-size:7px}
+.project-image{position:relative;background:#050505;border:1px solid #202020;overflow:hidden;box-shadow:0 25px 80px rgba(0,0,0,.5)}
+.project-image img{display:block;width:100%;height:auto}
+.project-image:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 65%,rgba(0,0,0,.4))}
+.featured-bottom{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border-top:1px solid var(--border)}
+.case-block{background:var(--bg);padding:30px}
+.case-block h4{font-size:10px;color:#aaa;margin-bottom:14px}
+.case-block p{font-size:9px;color:#5f5f5f;line-height:1.9}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tag{font-size:7px;color:#666;border:1px solid #222;padding:6px 8px}
+
+.other{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.mini{min-height:190px;padding:25px;border:1px solid var(--border);background:#080808;position:relative}
+.mini small{color:var(--acid);font-size:8px}
+.mini h3{font-size:17px;margin:35px 0 10px}
+.mini p{font-size:8px;color:#5e5e5e;line-height:1.8}
+.badge{position:absolute;top:22px;right:22px;color:#444;font-size:7px;border:1px solid #222;padding:5px}
+
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.price{padding:30px;border:1px solid var(--border);background:#080808}
+.price.feature{border-color:var(--acid)}
+.price h3{font-size:9px;color:#666}
+.amount{font-size:34px;letter-spacing:-3px;margin:18px 0 23px}
+.amount span{font-size:9px;color:#555;letter-spacing:0}
+.price ul{list-style:none;margin-bottom:25px}
+.price li{font-size:8px;color:#666;padding:9px 0;border-bottom:1px solid #151515}
+.price li:before{content:"+";color:var(--acid);margin-right:8px}
+
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:35px}
+.skill{margin-bottom:20px}.skillhead{display:flex;justify-content:space-between;font-size:8px;margin-bottom:8px}.skillhead span:last-child{color:var(--acid)}
+.bar{height:2px;background:#171717}.fill{height:100%;background:var(--acid)}
+
+.process{display:grid;grid-template-columns:repeat(4,1fr);border-left:1px solid var(--border)}
+.step{padding:28px;min-height:190px;border:1px solid var(--border);border-left:0}
+.step b{font-size:9px;color:var(--acid)}.step h3{font-size:12px;margin:42px 0 10px}.step p{font-size:8px;line-height:1.8;color:#606060}
+
+.terminal{border:1px solid #202020;background:#070707}
+.termhead{height:40px;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid #191919}
+.tdot{width:7px;height:7px;border-radius:50%;background:#333}.termname{margin:auto;color:#444;font-size:8px}
+.termbody{padding:30px;font-size:9px;line-height:2;color:#666}.green{color:var(--acid)}.white{color:#ccc}.cursor{display:inline-block;width:7px;height:12px;background:var(--acid);vertical-align:middle;animation:blink .8s infinite}
+
+
+.project-gallery{position:relative;background:#050505;border:1px solid #202020;overflow:hidden;box-shadow:0 25px 80px rgba(0,0,0,.5);aspect-ratio:9/16}
+.gallery-track{height:100%;display:flex;transition:transform .65s cubic-bezier(.22,.61,.36,1);will-change:transform}
+.gallery-track img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;display:block;user-select:none}
+.gallery-counter{position:absolute;z-index:5;top:14px;left:14px;background:rgba(0,0,0,.72);border:1px solid #292929;color:#666;padding:7px 9px;font-size:7px;backdrop-filter:blur(8px)}
+.gallery-counter span:first-child{color:var(--acid)}
+.gallery-arrow{position:absolute;z-index:6;top:50%;transform:translateY(-50%);width:38px;height:38px;border:1px solid #333;background:rgba(0,0,0,.72);color:#aaa;font:22px/1 "JetBrains Mono",monospace;cursor:pointer;transition:.2s;backdrop-filter:blur(8px)}
+.gallery-arrow:hover{background:var(--acid);border-color:var(--acid);color:#000}
+.gallery-arrow.prev{left:14px}.gallery-arrow.next{right:14px}
+.gallery-dots{position:absolute;z-index:6;left:50%;bottom:13px;transform:translateX(-50%);display:flex;gap:5px;padding:6px 8px;background:rgba(0,0,0,.65);border:1px solid #222}
+.gallery-dot{width:5px;height:5px;border:0;background:#444;padding:0;cursor:pointer;transition:.2s}
+.gallery-dot.active{background:var(--acid);box-shadow:0 0 8px rgba(184,255,0,.5)}
+.feature-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-top:1px solid var(--border)}
+.feature-list>div{background:var(--bg);padding:23px;min-height:145px}
+.feature-list span{display:block;color:var(--acid);font-size:8px;margin-bottom:22px}
+.feature-list b{display:block;font-size:10px;margin-bottom:8px;color:#ccc}
+.feature-list small{display:block;color:#555;font-size:7px;line-height:1.8}
+.contact{width:100%;min-height:70vh;display:flex;justify-content:center;align-items:center;text-align:center}
+.contact-inner{max-width:850px}
+.contact h2{font-size:clamp(55px,9vw,110px);line-height:.82;letter-spacing:-8px;margin:18px 0 25px}
+.contact p{max-width:600px;margin:0 auto 30px;color:#666;font-size:10px;line-height:1.9}
+.telegram{display:inline-flex;padding:15px 22px;background:var(--acid);color:#000;text-decoration:none;font-size:9px;font-weight:800;transition:.2s}.telegram:hover{background:#fff}
+footer{width:min(var(--max),88%);margin:auto;padding:25px 0;border-top:1px solid var(--border);display:flex;justify-content:space-between;color:#3d3d3d;font-size:7px}
+footer span{color:var(--acid)}
+
+.reveal{opacity:0;transform:translateY(22px);transition:.7s}.reveal.show{opacity:1;transform:none}
+
+@media(max-width:850px){
+ nav{padding:0 5%}.nav{display:none}
+ section{width:90%;padding:85px 0}.hero{padding:125px 5% 80px}
+ h1{letter-spacing:-6px}
+ .section-head{display:block}.sub{margin-top:10px}
+ .services,.pricing,.other,.process,.skills,.featured-top,.featured-bottom,.feature-list{grid-template-columns:1fr}
+ .featured-top{padding:25px}.featured-copy h3{font-size:58px}
+ .project-image{order:-1}.stats{grid-template-columns:repeat(3,1fr)}
+ .case-block{border-bottom:1px solid var(--border)}
+ footer{width:90%;flex-direction:column;gap:10px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+ <a class="logo" href="#">laska069</a>
+ <ul class="nav">
+  <li><a href="#services">/services</a></li>
+  <li><a href="#work">/work</a></li>
+  <li><a href="#pricing">/pricing</a></li>
+  <li><a href="#contact">/contact</a></li>
+ </ul>
+</nav>
+
+<main>
+
+<section class="hero">
+ <div class="hero-grid"></div>
+ <div class="hero-content">
+  <div class="status"><span class="dot"></span> AVAILABLE FOR PROJECTS</div>
+  <h1>laska<span>069</span></h1>
+  <p><b>Developer / Automation / Digital Products.</b><br>
+  Створюю Telegram-ботів, AI-рішення, автоматизацію та веб-продукти для бізнесу — від ідеї та MVP до готової системи.</p>
+  <div class="buttons">
+   <a class="btn primary" href="https://t.me/laska069" target="_blank">НАПИСАТИ В TELEGRAM</a>
+   <a class="btn" href="#work">ПЕРЕГЛЯНУТИ РОБОТИ →</a>
+  </div>
+ </div>
+</section>
+
+<section id="services">
+ <div class="section-head"><div><div class="num">01 / WHAT I DO</div><h2 class="title">services.</h2></div><div class="sub">DIGITAL SOLUTIONS / AUTOMATION</div></div>
+ <div class="services">
+  <article class="service reveal"><i>01</i><h3>Telegram Bots</h3><p>Боти для бізнесу, заявок, замовлень, підтримки, бронювання та автоматизації.</p></article>
+  <article class="service reveal"><i>02</i><h3>AI Solutions</h3><p>AI-боти, інтеграція моделей, обробка інформації та автоматизація повторюваних задач.</p></article>
+  <article class="service reveal"><i>03</i><h3>API & Integrations</h3><p>CRM, Google Sheets, платежі, REST API та інтеграції зі сторонніми сервісами.</p></article>
+  <article class="service reveal"><i>04</i><h3>Web Development</h3><p>Landing pages, сайти-візитки, WebApps та кастомні інтерфейси.</p></article>
+  <article class="service reveal"><i>05</i><h3>Automation</h3><p>Парсинг, моніторинг, обробка даних та автоматизація рутинних процесів.</p></article>
+  <article class="service reveal"><i>06</i><h3>MVP / Startups</h3><p>Швидке створення MVP та прототипів для перевірки бізнес-ідей.</p></article>
+ </div>
+</section>
+
+<section id="work">
+ <div class="section-head"><div><div class="num">02 / FEATURED WORK</div><h2 class="title">selected work.</h2></div><div class="sub">REAL PROJECT / CASE STUDY</div></div>
+
+ <article class="featured reveal">
+  <div class="featured-top">
+   <div class="featured-copy">
+    <div class="eyebrow">01 / FLAGSHIP PROJECT</div>
+    <h3>PRIX <span>PARSER</span></h3>
+    <p class="desc">Платформа автоматизованого моніторингу та пошуку товарів у Telegram. Збирає товари з каналів, структурує їх та формує єдиний каталог.</p>
+
+    <div class="stats">
+     <div class="stat"><strong>1-5K+</strong><span>PRODUCTS</span></div>
+     <div class="stat"><strong>10</strong><span>CHANNELS</span></div>
+     <div class="stat"><strong>3×</strong><span>UPDATES</span></div>
+    </div>
+
+    <div class="tags">
+     <span class="tag">PYTHON</span><span class="tag">TELEGRAM</span><span class="tag">PARSING</span><span class="tag">DATABASE</span><span class="tag">AUTOMATION</span>
+    </div>
+   </div>
+
+   <div class="project-gallery" aria-label="PRIX Parser screenshots">
+    <div class="gallery-counter"><span id="galleryCurrent">01</span> / <span id="galleryTotal">08</span></div>
+    <div class="gallery-track" id="prixGalleryTrack">
+      <img src="assets/prix_1.jpg" alt="PRIX Parser — головна сторінка" loading="eager">
+      <img src="assets/prix_2.jpg" alt="PRIX Parser — каталог товарів" loading="lazy">
+      <img src="assets/prix_3.jpg" alt="PRIX Parser — пошук товарів" loading="lazy">
+      <img src="assets/prix_4.jpg" alt="PRIX Parser — профіль користувача" loading="lazy">
+      <img src="assets/prix_5.jpg" alt="PRIX Parser — обране та історія переглядів" loading="lazy">
+    </div>
+    <button class="gallery-arrow prev" id="galleryPrev" aria-label="Попередній скріншот">‹</button>
+    <button class="gallery-arrow next" id="galleryNext" aria-label="Наступний скріншот">›</button>
+    <div class="gallery-dots" id="galleryDots"></div>
+   </div>
+  </div>
+
+  <div class="featured-bottom">
+   <div class="case-block">
+    <h4>WHAT IS PRIX?</h4>
+    <p>PRIX Parser — це повноцінний каталог товарів, який автоматично збирає та структурує позиції з Telegram-каналів. Користувач отримує одне місце для пошуку замість постійного перегляду десятків каналів.</p>
+   </div>
+   <div class="case-block">
+    <h4>DISCOVERY & SEARCH</h4>
+    <p>У системі є пошук по товарах, сортування за датою та ціною, бренди й категорії. Нові позиції регулярно потрапляють у каталог, тому користувач може швидко знаходити потрібні речі.</p>
+   </div>
+   <div class="case-block">
+    <h4>USER PROFILE</h4>
+    <p>Профіль зберігає історію переглядів та обране. Користувач може змінювати ім'я й аватар, повертатися до переглянутих товарів та збирати власну добірку.</p>
+   </div>
+   <div class="case-block">
+    <h4>COMPARE & CONTACT</h4>
+    <p>Товари можна порівнювати між собою, а з картки одразу перейти до продавця: написати продавцю або відкрити оригінальний пост у Telegram-каналі.</p>
+   </div>
+  </div>
+  <div class="feature-list">
+   <div><span>01</span><b>Автоматичний збір</b><small>Парсинг товарів із підключених Telegram-каналів.</small></div>
+   <div><span>02</span><b>Єдиний каталог</b><small>Фотографії, назви, ціни, бренди та категорії в одному інтерфейсі.</small></div>
+   <div><span>03</span><b>Персональний профіль</b><small>Аватар, ім'я, історія переглядів та обране.</small></div>
+   <div><span>04</span><b>Порівняння</b><small>Зручне зіставлення кількох товарів перед покупкою.</small></div>
+   <div><span>05</span><b>Продавець у два кліки</b><small>«Написати продавцю» та «Переглянути пост в каналі».</small></div>
+   <div><span>06</span><b>Адмін-панель</b><small>Керування каналами та контентом системи.</small></div>
+  </div>
+ </article>
+
+ <div class="other">
+  <article class="mini reveal"><small>02 / SMALLER BUILD</small><span class="badge">AUTOMATION</span><h3>Telegram Storage</h3><p>Файлове сховище та автоматизація роботи з файлами через Telegram.</p></article>
+  <article class="mini reveal"><small>03 / EXPERIMENTAL</small><span class="badge">BOT</span><h3>Rust Monitor</h3><p>Моніторинг і сповіщення про зміни та wipe на Rust-серверах.</p></article>
+  <article class="mini reveal"><small>04 / WEB PROJECT</small><span class="badge">MVP</span><h3>Custom Web Apps</h3><p>Кастомні веб-інтерфейси та MVP під конкретну задачу.</p></article>
+ </div>
+</section>
+
+<section id="pricing">
+ <div class="section-head"><div><div class="num">03 / PRICING</div><h2 class="title">pricing.</h2></div><div class="sub">START / BUSINESS / CUSTOM</div></div>
+ <div class="pricing">
+  <div class="price reveal"><h3>START</h3><div class="amount">від 2k <span>₴</span></div><ul><li>Простий Telegram-бот</li><li>Команди та кнопки</li><li>Базова логіка</li><li>API інтеграція</li></ul><a class="btn" href="https://t.me/laska069" target="_blank">ОБГОВОРИТИ →</a></div>
+  <div class="price feature reveal"><h3>BUSINESS</h3><div class="amount">від 5k <span>₴</span></div><ul><li>Складний Telegram-бот</li><li>База даних</li><li>Адмін-панель</li><li>API / CRM</li><li>Автоматизація</li></ul><a class="btn primary" href="https://t.me/laska069" target="_blank">ОБГОВОРИТИ →</a></div>
+  <div class="price reveal"><h3>CUSTOM</h3><div class="amount">? <span>₴</span></div><ul><li>AI / WebApp</li><li>Складні інтеграції</li><li>Власна система</li><li>MVP / Startup</li><li>Індивідуальна оцінка</li></ul><a class="btn" href="https://t.me/laska069" target="_blank">ЗАПИТАТИ ЦІНУ →</a></div>
+ </div>
+</section>
+
+<section>
+ <div class="section-head"><div><div class="num">04 / STACK</div><h2 class="title">stack.</h2></div></div>
+ <div class="skills">
+  <div>
+   <div class="skill"><div class="skillhead"><span>PYTHON</span><span>90%</span></div><div class="bar"><div class="fill" style="width:90%"></div></div></div>
+   <div class="skill"><div class="skillhead"><span>TELEGRAM API</span><span>95%</span></div><div class="bar"><div class="fill" style="width:95%"></div></div></div>
+   <div class="skill"><div class="skillhead"><span>REST API</span><span>85%</span></div><div class="bar"><div class="fill" style="width:85%"></div></div></div>
+  </div>
+  <div>
+   <div class="skill"><div class="skillhead"><span>HTML / CSS</span><span>90%</span></div><div class="bar"><div class="fill" style="width:90%"></div></div></div>
+   <div class="skill"><div class="skillhead"><span>JAVASCRIPT</span><span>80%</span></div><div class="bar"><div class="fill" style="width:80%"></div></div></div>
+   <div class="skill"><div class="skillhead"><span>AI / LLM</span><span>85%</span></div><div class="bar"><div class="fill" style="width:85%"></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="section-head"><div><div class="num">05 / SYSTEM</div><h2 class="title">terminal.</h2></div></div>
+ <div class="terminal reveal">
+  <div class="termhead"><span class="tdot"></span><span class="tdot"></span><span class="tdot"></span><span class="termname">laska069@localhost:~</span></div>
+  <div class="termbody">
+   <div><span class="green">laska069@dev</span>:~$ <span class="white">whoami</span></div>
+   <div>developer / automation / digital products</div><br>
+   <div><span class="green">laska069@dev</span>:~$ <span class="white">status</span></div>
+   <div><span class="green">● ONLINE</span> — accepting new projects</div><br>
+   <div><span class="green">laska069@dev</span>:~$ <span class="white">contact</span></div>
+   <div>telegram → @laska069</div><br>
+   <div><span class="green">laska069@dev</span>:~$ <span class="cursor"></span></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="section-head"><div><div class="num">06 / WORKFLOW</div><h2 class="title">process.</h2></div></div>
+ <div class="process">
+  <div class="step reveal"><b>01</b><h3>IDEA</h3><p>Обговорюємо задачу, цілі, функціонал та бюджет.</p></div>
+  <div class="step reveal"><b>02</b><h3>BUILD</h3><p>Створюю дизайн, логіку та функціонал продукту.</p></div>
+  <div class="step reveal"><b>03</b><h3>TEST</h3><p>Перевіряю сценарії, тестую систему та виправляю баги.</p></div>
+  <div class="step reveal"><b>04</b><h3>DEPLOY</h3><p>Запускаємо продукт та передаю його вам.</p></div>
+ </div>
+</section>
+
+<section id="contact" class="contact">
+ <div class="contact-inner reveal">
+  <div class="num">07 / CONTACT</div>
+  <h2>HAVE AN<br><span class="acid">IDEA?</span></h2>
+  <p>Є ідея Telegram-бота, автоматизації або власного цифрового продукту? Напиши мені — обговоримо задачу та знайдемо оптимальне рішення.</p>
+  <a class="telegram" href="https://t.me/laska069" target="_blank">@laska069 →</a>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div>© 2026 <span>laska069</span></div>
+ <div>DIGITAL / AUTOMATION / CODE</div>
+</footer>
+
+<script>
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("show")})
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+/* PRIX Parser gallery
+   Put your screenshots into /assets/ as:
+   prix_1.jpg, prix_2.jpg, ... prix_8.jpg
+*/
+(() => {
+  const track = document.getElementById("prixGalleryTrack");
+  if (!track) return;
+  const slides = [...track.querySelectorAll("img")];
+  const prev = document.getElementById("galleryPrev");
+  const next = document.getElementById("galleryNext");
+  const current = document.getElementById("galleryCurrent");
+  const total = document.getElementById("galleryTotal");
+  const dots = document.getElementById("galleryDots");
+
+  let index = 0;
+  let timer;
+  const delay = 4500;
+
+  total.textContent = String(slides.length).padStart(2, "0");
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement("button");
+    dot.className = "gallery-dot" + (i === 0 ? " active" : "");
+    dot.setAttribute("aria-label", `Слайд ${i + 1}`);
+    dot.addEventListener("click", () => { go(i); restart(); });
+    dots.appendChild(dot);
+  });
+
+  const dotEls = [...dots.children];
+
+  function go(nextIndex) {
+    index = (nextIndex + slides.length) % slides.length;
+    track.style.transform = `translateX(-${index * 100}%)`;
+    current.textContent = String(index + 1).padStart(2, "0");
+    dotEls.forEach((d, i) => d.classList.toggle("active", i === index));
+  }
+
+  function restart() {
+    clearInterval(timer);
+    timer = setInterval(() => go(index + 1), delay);
+  }
+
+  prev.addEventListener("click", () => { go(index - 1); restart(); });
+  next.addEventListener("click", () => { go(index + 1); restart(); });
+
+  const gallery = track.parentElement;
+  gallery.addEventListener("mouseenter", () => clearInterval(timer));
+  gallery.addEventListener("mouseleave", restart);
+
+  let startX = 0;
+  gallery.addEventListener("touchstart", e => startX = e.changedTouches[0].clientX, {passive:true});
+  gallery.addEventListener("touchend", e => {
+    const diff = e.changedTouches[0].clientX - startX;
+    if (Math.abs(diff) > 45) {
+      go(index + (diff < 0 ? 1 : -1));
+      restart();
+    }
+  }, {passive:true});
+
+  restart();
+})();
+</script>
+</body>
+</html>
