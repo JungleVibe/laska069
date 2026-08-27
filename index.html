@@ -3,9 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>laska069 — Developer / Web / Automation</title>
-<meta name="description" content="laska069 — websites, landing pages, Telegram bots, AI solutions and automation.">
+<title>laska069 — Розробка сайтів, ботів та автоматизація</title>
+<meta name="description" content="laska069 — сайти, лендінги, Telegram-боти, AI-рішення та автоматизація для бізнесу.">
 <meta name="theme-color" content="#050505">
+<meta property="og:type" content="website">
+<meta property="og:title" content="laska069 — Розробка сайтів, ботів та автоматизація">
+<meta property="og:description" content="Сайти, лендінги, Telegram-боти, AI-рішення та автоматизація для бізнесу.">
+<meta property="og:image" content="assets/og_preview.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23050505'/><text x='8' y='24' font-family='monospace' font-weight='800' font-size='24' fill='%23b8ff00'>L</text></svg>">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap');
 
@@ -24,9 +29,26 @@ a{color:inherit}
 nav{position:fixed;z-index:100;top:0;left:0;width:100%;height:70px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:rgba(5,5,5,.78);backdrop-filter:blur(16px);border-bottom:1px solid #151515}
 .logo{text-decoration:none;color:var(--acid);font-weight:800;font-size:16px}
 .logo:before{content:">";color:#444;margin-right:7px}
-.nav{display:flex;gap:28px;list-style:none}
+.nav{display:flex;gap:28px;list-style:none;align-items:center}
 .nav a{font-size:11px;color:#666;text-decoration:none;transition:.2s}
 .nav a:hover{color:var(--acid)}
+
+.lang-switcher{position:relative}
+.lang-btn{background:none;border:1px solid #252525;color:#666;font-size:11px;font-family:inherit;padding:6px 10px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:.2s}
+.lang-btn:hover{border-color:var(--acid);color:var(--acid)}
+.lang-btn .arrow{font-size:8px;transition:.2s}
+.lang-switcher.open .arrow{transform:rotate(180deg)}
+.lang-dropdown{position:absolute;top:calc(100% + 6px);right:0;background:#0a0a0a;border:1px solid #252525;min-width:120px;display:none;z-index:200}
+.lang-switcher.open .lang-dropdown{display:block}
+.lang-option{display:block;width:100%;padding:9px 12px;background:none;border:none;color:#666;font-size:11px;font-family:inherit;text-align:left;cursor:pointer;transition:.15s}
+.lang-option:hover{background:#151515;color:var(--acid)}
+.lang-option.active{color:var(--acid)}
+
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:8px;z-index:200}
+.hamburger span{display:block;width:20px;height:2px;background:#666;margin:5px 0;transition:.3s}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
 
 section{width:min(var(--max),88%);margin:auto;padding:115px 0}
 .hero{width:100%;min-height:100vh;padding:150px 6% 100px;display:flex;align-items:center;position:relative;overflow:hidden}
@@ -137,7 +159,13 @@ footer span{color:var(--acid)}
 .reveal{opacity:0;transform:translateY(22px);transition:.7s}.reveal.show{opacity:1;transform:none}
 
 @media(max-width:850px){
- nav{padding:0 5%}.nav{display:none}
+ nav{padding:0 5%}.hamburger{display:block}
+ .nav{display:none;position:absolute;top:70px;left:0;width:100%;background:rgba(5,5,5,.95);backdrop-filter:blur(16px);flex-direction:column;gap:0;padding:20px 6%;border-bottom:1px solid #151515}
+ .nav.open{display:flex}
+ .nav li{padding:12px 0;border-bottom:1px solid #151515}
+ .nav li:last-child{border-bottom:none}
+ .lang-switcher{position:static}
+ .lang-dropdown{left:0;right:auto}
  section{width:90%;padding:85px 0}.hero{padding:125px 5% 80px}
  h1{letter-spacing:-6px}
  .section-head{display:block}.sub{margin-top:10px}
@@ -153,12 +181,22 @@ footer span{color:var(--acid)}
 
 <nav>
  <a class="logo" href="#">laska069</a>
- <ul class="nav">
-  <li><a href="#services">/services</a></li>
-  <li><a href="#work">/work</a></li>
-  <li><a href="#pricing">/pricing</a></li>
-  <li><a href="#contact">/contact</a></li>
+ <ul class="nav" id="navMenu">
+  <li><a href="#about" data-i18n="nav_about">/про мене</a></li>
+  <li><a href="#services" data-i18n="nav_services">/послуги</a></li>
+  <li><a href="#work" data-i18n="nav_work">/роботи</a></li>
+  <li><a href="#pricing" data-i18n="nav_pricing">/ціни</a></li>
+  <li><a href="#contact" data-i18n="nav_contact">/контакти</a></li>
+  <li class="lang-switcher" id="langSwitcher">
+   <button class="lang-btn" id="langBtn">UK <span class="arrow">▾</span></button>
+   <div class="lang-dropdown" id="langDropdown">
+    <button class="lang-option active" data-lang="uk">🇺🇦 Українська</button>
+    <button class="lang-option" data-lang="ru">🇷🇺 Русский</button>
+    <button class="lang-option" data-lang="en">🇬🇧 English</button>
+   </div>
+  </li>
  </ul>
+ <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
 
 <main>
@@ -166,43 +204,54 @@ footer span{color:var(--acid)}
 <section class="hero">
  <div class="hero-grid"></div>
  <div class="hero-content">
-  <div class="status"><span class="dot"></span> AVAILABLE FOR PROJECTS</div>
+  <div class="status"><span class="dot"></span> <span data-i18n="hero_status">ПРИЙМАЮ НОВІ ПРОЄКТИ</span></div>
   <h1>laska<span>069</span></h1>
-  <p><b>Developer / Web / Automation.</b><br>
-  Створюю сайти, лендінги, Telegram-ботів, AI-рішення та автоматизацію для бізнесу — від ідеї та MVP до готової системи.</p>
+  <p><b data-i18n="hero_title">Developer / Web / Automation.</b><br>
+  <span data-i18n="hero_desc">Створюю сайти, лендінги, Telegram-ботів, AI-рішення та автоматизацію для бізнесу — від ідеї та MVP до готової системи.</span></p>
   <div class="buttons">
-   <a class="btn primary" href="https://t.me/laska069" target="_blank">НАПИСАТИ В TELEGRAM</a>
-   <a class="btn" href="#work">ПЕРЕГЛЯНУТИ РОБОТИ →</a>
+   <a class="btn primary" href="https://t.me/laska069" target="_blank" data-i18n="hero_btn1">НАПИСАТИ В TELEGRAM</a>
+   <a class="btn" href="#work" data-i18n="hero_btn2">ПЕРЕГЛЯНУТИ РОБОТИ →</a>
+  </div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="section-head"><div><div class="num" data-i18n="about_num">01 / ABOUT</div><h2 class="title" data-i18n="about_title">про мене.</h2></div></div>
+ <div class="about reveal" style="display:grid;grid-template-columns:180px 1fr;gap:40px;align-items:start">
+  <div style="width:180px;height:180px;border:1px solid var(--border);background:#080808;display:flex;align-items:center;justify-content:center;color:#333;font-size:48px;letter-spacing:-2px">L<span style="color:var(--acid)">0</span></div>
+  <div>
+   <p style="color:#999;font-size:13px;line-height:2;margin-bottom:18px" data-i18n="about_p1">Розробник з фокусом на веб, автоматизацію та Telegram-ботів. Працюю з Python, JavaScript, React, API та AI. Кожен проєкт — від першого скрипта до повноцінного продукту з нуля.</p>
+   <p style="color:#666;font-size:11px;line-height:1.9" data-i18n="about_p2">Починав з автоматизації рутинних задач для себе — парсинг, боти, інтеграції. Зрозумів, що це працює, і почав робити для клієнтів. Зараз створюю рішення, які економлять час і гроші: від простих Telegram-ботів до складних веб-додатків з базами даних та адмінками.</p>
   </div>
  </div>
 </section>
 
 <section id="services">
- <div class="section-head"><div><div class="num">01 / WHAT I DO</div><h2 class="title">services.</h2></div><div class="sub">DIGITAL SOLUTIONS / AUTOMATION</div></div>
+ <div class="section-head"><div><div class="num" data-i18n="services_num">02 / ПОСЛУГИ</div><h2 class="title" data-i18n="services_title">послуги.</h2></div><div class="sub" data-i18n="services_sub">ЦИФРОВІ РІШЕННЯ / АВТОМАТИЗАЦІЯ</div></div>
  <div class="services">
-  <article class="service reveal"><i>01</i><h3>Telegram Bots</h3><p>Боти для бізнесу, заявок, замовлень, підтримки, бронювання та автоматизації.</p></article>
-  <article class="service reveal"><i>02</i><h3>AI Solutions</h3><p>AI-боти, інтеграція моделей, обробка інформації та автоматизація повторюваних задач.</p></article>
-  <article class="service reveal"><i>03</i><h3>API & Integrations</h3><p>CRM, Google Sheets, платежі, REST API та інтеграції зі сторонніми сервісами.</p></article>
-  <article class="service reveal"><i>04</i><h3>Web Development</h3><p>Landing pages, сайти-візитки, WebApps та кастомні інтерфейси.</p></article>
-  <article class="service reveal"><i>05</i><h3>Automation</h3><p>Парсинг, моніторинг, обробка даних та автоматизація рутинних процесів.</p></article>
-  <article class="service reveal"><i>06</i><h3>MVP / Startups</h3><p>Швидке створення MVP та прототипів для перевірки бізнес-ідей.</p></article>
+  <article class="service reveal"><i>01</i><h3>Telegram Bots</h3><p data-i18n="svc1">Боти для бізнесу, заявок, замовлень, підтримки, бронювання та автоматизації.</p></article>
+  <article class="service reveal"><i>02</i><h3>AI Solutions</h3><p data-i18n="svc2">AI-боти, інтеграція моделей, обробка інформації та автоматизація повторюваних задач.</p></article>
+  <article class="service reveal"><i>03</i><h3>API & Integrations</h3><p data-i18n="svc3">CRM, Google Sheets, платежі, REST API та інтеграції зі сторонніми сервісами.</p></article>
+  <article class="service reveal"><i>04</i><h3>Web Development</h3><p data-i18n="svc4">Landing pages, сайти-візитки, WebApps та кастомні інтерфейси.</p></article>
+  <article class="service reveal"><i>05</i><h3>Automation</h3><p data-i18n="svc5">Парсинг, моніторинг, обробка даних та автоматизація рутинних процесів.</p></article>
+  <article class="service reveal"><i>06</i><h3>MVP / Startups</h3><p data-i18n="svc6">Швидке створення MVP та прототипів для перевірки бізнес-ідей.</p></article>
  </div>
 </section>
 
 <section id="work">
- <div class="section-head"><div><div class="num">02 / FEATURED WORK</div><h2 class="title">selected work.</h2></div><div class="sub">REAL PROJECT / CASE STUDY</div></div>
+ <div class="section-head"><div><div class="num" data-i18n="work_num">03 / РОБОТИ</div><h2 class="title" data-i18n="work_title">обрані роботи.</h2></div><div class="sub" data-i18n="work_sub">РЕАЛЬНИЙ ПРОЄКТ / КЕЙС</div></div>
 
  <article class="featured reveal">
   <div class="featured-top">
    <div class="featured-copy">
-    <div class="eyebrow">01 / FLAGSHIP PROJECT</div>
+     <div class="eyebrow" data-i18n="prix_eyebrow">01 / ФЛАГМАНСЬКИЙ ПРОЄКТ</div>
     <h3>PRIX <span>PARSER</span></h3>
-    <p class="desc">Платформа автоматизованого моніторингу та пошуку товарів у Telegram. Збирає товари з каналів, структурує їх та формує єдиний каталог.</p>
+    <p class="desc" data-i18n="prix_desc">Платформа автоматизованого моніторингу та пошуку товарів у Telegram. Збирає товари з каналів, структурує їх та формує єдиний каталог.</p>
 
     <div class="stats">
-     <div class="stat"><strong>1-5K+</strong><span>PRODUCTS</span></div>
-     <div class="stat"><strong>10</strong><span>CHANNELS</span></div>
-     <div class="stat"><strong>3×</strong><span>UPDATES</span></div>
+     <div class="stat"><strong>1-5K+</strong><span data-i18n="prix_s1">PRODUCTS</span></div>
+     <div class="stat"><strong>10</strong><span data-i18n="prix_s2">CHANNELS</span></div>
+     <div class="stat"><strong>3×</strong><span data-i18n="prix_s3">UPDATES</span></div>
     </div>
 
     <div class="tags">
@@ -210,64 +259,64 @@ footer span{color:var(--acid)}
     </div>
 
     <div style="margin-top:24px">
-     <a class="btn primary" href="https://t.me/prix_parser_bot" target="_blank" rel="noopener noreferrer">ЗАПИТАТИ ДОСТУП ↗</a>
+     <a class="btn primary" href="https://t.me/prix_parser_bot" target="_blank" rel="noopener noreferrer" data-i18n="prix_btn">ЗАПИТАТИ ДОСТУП ↗</a>
     </div>
    </div>
 
    <div class="project-gallery" aria-label="PRIX Parser screenshots">
     <div class="gallery-counter"><span id="galleryCurrent">01</span> / <span id="galleryTotal">08</span></div>
     <div class="gallery-track" id="prixGalleryTrack">
-      <img src="assets/prix_1.jpg" alt="PRIX Parser — головна сторінка" loading="eager">
-      <img src="assets/prix_2.jpg" alt="PRIX Parser — каталог товарів" loading="lazy">
-      <img src="assets/prix_3.jpg" alt="PRIX Parser — пошук товарів" loading="lazy">
-      <img src="assets/prix_4.jpg" alt="PRIX Parser — профіль користувача" loading="lazy">
-      <img src="assets/prix_5.jpg" alt="PRIX Parser — обране та історія переглядів" loading="lazy">
+      <img src="assets/prix_1.jpg" alt="PRIX Parser" loading="eager">
+      <img src="assets/prix_2.jpg" alt="PRIX Parser" loading="lazy">
+      <img src="assets/prix_3.jpg" alt="PRIX Parser" loading="lazy">
+      <img src="assets/prix_4.jpg" alt="PRIX Parser" loading="lazy">
+      <img src="assets/prix_5.jpg" alt="PRIX Parser" loading="lazy">
     </div>
-    <button class="gallery-arrow prev" id="galleryPrev" aria-label="Попередній скріншот">‹</button>
-    <button class="gallery-arrow next" id="galleryNext" aria-label="Наступний скріншот">›</button>
+    <button class="gallery-arrow prev" id="galleryPrev">‹</button>
+    <button class="gallery-arrow next" id="galleryNext">›</button>
     <div class="gallery-dots" id="galleryDots"></div>
    </div>
   </div>
 
   <div class="featured-bottom">
    <div class="case-block">
-    <h4>WHAT IS PRIX?</h4>
-    <p>PRIX Parser — це повноцінний каталог товарів, який автоматично збирає та структурує позиції з Telegram-каналів. Користувач отримує одне місце для пошуку замість постійного перегляду десятків каналів.</p>
+    <h4 data-i18n="prix_c1h">WHAT IS PRIX?</h4>
+    <p data-i18n="prix_c1p">PRIX Parser — це повноцінний каталог товарів, який автоматично збирає та структурує позиції з Telegram-каналів. Користувач отримує одне місце для пошуку замість постійного перегляду десятків каналів.</p>
    </div>
    <div class="case-block">
-    <h4>DISCOVERY & SEARCH</h4>
-    <p>У системі є пошук по товарах, сортування за датою та ціною, бренди й категорії. Нові позиції регулярно потрапляють у каталог, тому користувач може швидко знаходити потрібні речі.</p>
+    <h4 data-i18n="prix_c2h">DISCOVERY & SEARCH</h4>
+    <p data-i18n="prix_c2p">У системі є пошук по товарах, сортування за датою та ціною, бренди й категорії. Нові позиції регулярно потрапляють у каталог, тому користувач може швидко знаходити потрібні речі.</p>
    </div>
    <div class="case-block">
-    <h4>USER PROFILE</h4>
-    <p>Профіль зберігає історію переглядів та обране. Користувач може змінювати ім'я й аватар, повертатися до переглянутих товарів та збирати власну добірку.</p>
+    <h4 data-i18n="prix_c3h">USER PROFILE</h4>
+    <p data-i18n="prix_c3p">Профіль зберігає історію переглядів та обране. Користувач може змінювати ім'я й аватар, повертатися до переглянутих товарів та збирати власну добірку.</p>
    </div>
    <div class="case-block">
-    <h4>COMPARE & CONTACT</h4>
-    <p>Товари можна порівнювати між собою, а з картки одразу перейти до продавця: написати продавцю або відкрити оригінальний пост у Telegram-каналі.</p>
+    <h4 data-i18n="prix_c4h">COMPARE & CONTACT</h4>
+    <p data-i18n="prix_c4p">Товари можна порівнювати між собою, а з картки одразу перейти до продавця: написати продавцю або відкрити оригінальний пост у Telegram-каналі.</p>
    </div>
   </div>
   <div class="feature-list">
-   <div><span>01</span><b>Автоматичний збір</b><small>Парсинг товарів із підключених Telegram-каналів.</small></div>
-   <div><span>02</span><b>Єдиний каталог</b><small>Фотографії, назви, ціни, бренди та категорії в одному інтерфейсі.</small></div>
-   <div><span>03</span><b>Персональний профіль</b><small>Аватар, ім'я, історія переглядів та обране.</small></div>
-   <div><span>04</span><b>Порівняння</b><small>Зручне зіставлення кількох товарів перед покупкою.</small></div>
-   <div><span>05</span><b>Продавець у два кліки</b><small>«Написати продавцю» та «Переглянути пост в каналі».</small></div>
-   <div><span>06</span><b>Адмін-панель</b><small>Керування каналами та контентом системи.</small></div>
+   <div><span>01</span><b data-i18n="prix_f1b">Автоматичний збір</b><small data-i18n="prix_f1s">Парсинг товарів із підключених Telegram-каналів.</small></div>
+   <div><span>02</span><b data-i18n="prix_f2b">Єдиний каталог</b><small data-i18n="prix_f2s">Фотографії, назви, ціни, бренди та категорії в одному інтерфейсі.</small></div>
+   <div><span>03</span><b data-i18n="prix_f3b">Персональний профіль</b><small data-i18n="prix_f3s">Аватар, ім'я, історія переглядів та обране.</small></div>
+   <div><span>04</span><b data-i18n="prix_f4b">Порівняння</b><small data-i18n="prix_f4s">Зручне зіставлення кількох товарів перед покупкою.</small></div>
+   <div><span>05</span><b data-i18n="prix_f5b">Продавець у два кліки</b><small data-i18n="prix_f5s">«Написати продавцю» та «Переглянути пост в каналі».</small></div>
+   <div><span>06</span><b data-i18n="prix_f6b">Адмін-панель</b><small data-i18n="prix_f6s">Керування каналами та контентом системи.</small></div>
   </div>
  </article>
 
   <article class="featured reveal" style="margin-top:40px">
    <div class="featured-top">
     <div class="featured-copy">
-     <div class="eyebrow">02 / WEB APPLICATION</div>
+      <div class="eyebrow" data-i18n="barb_eyebrow">02 / ВЕБ-ДОДАТОК</div>
      <h3>BARBER<span>SHOP</span></h3>
-     <p class="desc">Сучасний сайт-візитка та вебдодаток для барбершопа з вибором послуг, майстрів, онлайн-записом, кастомними анімаціями та інтерактивними підтвердженнями дій.</p>
+     <p class="desc" data-i18n="barb_desc">Сучасний сайт-візитка та вебдодаток для барбершопа з вибором послуг, майстрів, онлайн-записом, кастомними анімаціями та інтерактивними підтвердженнями дій.</p>
 
      <div class="stats">
-      <div class="stat"><strong>100%</strong><span>RESPONSIVE</span></div>
+      <div class="stat"><strong>100%</strong><span data-i18n="barb_s1">RESPONSIVE</span></div>
       <div class="stat"><strong>React 19</strong><span>STACK</span></div>
-      <div class="stat"><strong>&lt;1s</strong><span>SPEED</span></div>
+      <div class="stat"><strong>&lt;1s</strong><span data-i18n="barb_s3">SPEED</span></div>
      </div>
 
      <div class="tags">
@@ -275,63 +324,63 @@ footer span{color:var(--acid)}
      </div>
 
      <div style="margin-top:24px">
-      <a class="btn primary" href="https://barbershop1-swart.vercel.app" target="_blank" rel="noopener noreferrer">ПОКЛАЦАТИ DEMO ↗</a>
+      <a class="btn primary" href="https://barbershop1-swart.vercel.app" target="_blank" rel="noopener noreferrer" data-i18n="barb_btn">ПОКЛАЦАТИ DEMO ↗</a>
      </div>
     </div>
 
     <div class="project-gallery aspect-16-9" aria-label="Barbershop screenshots">
      <div class="gallery-counter"><span id="barberGalleryCurrent">01</span> / <span id="barberGalleryTotal">04</span></div>
      <div class="gallery-track" id="barberGalleryTrack">
-       <img src="assets/barbershop_1.jpg" alt="Barbershop — головний екран" loading="eager">
-       <img src="assets/barbershop_2.jpg" alt="Barbershop — послуги та прайс" loading="lazy">
-       <img src="assets/barbershop_3.jpg" alt="Barbershop — онлайн-запис та майстри" loading="lazy">
-       <img src="assets/barbershop_4.jpg" alt="Barbershop — відгуки та інтер'єр" loading="lazy">
+       <img src="assets/barbershop_1.jpg" alt="Barbershop" loading="eager">
+       <img src="assets/barbershop_2.jpg" alt="Barbershop" loading="lazy">
+       <img src="assets/barbershop_3.jpg" alt="Barbershop" loading="lazy">
+       <img src="assets/barbershop_4.jpg" alt="Barbershop" loading="lazy">
      </div>
-     <button class="gallery-arrow prev" id="barberGalleryPrev" aria-label="Попередній скріншот">‹</button>
-     <button class="gallery-arrow next" id="barberGalleryNext" aria-label="Наступний скріншот">›</button>
+     <button class="gallery-arrow prev" id="barberGalleryPrev">‹</button>
+     <button class="gallery-arrow next" id="barberGalleryNext">›</button>
      <div class="gallery-dots" id="barberGalleryDots"></div>
     </div>
    </div>
 
    <div class="featured-bottom">
     <div class="case-block">
-     <h4>ONLINE BOOKING</h4>
-     <p>Інтерактивна форма для зручного онлайн-запису: вибір послуги, бажаного майстра, дати та часу візиту у декілька кліків.</p>
+     <h4 data-i18n="barb_c1h">ONLINE BOOKING</h4>
+     <p data-i18n="barb_c1p">Інтерактивна форма для зручного онлайн-запису: вибір послуги, бажаного майстра, дати та часу візиту у декілька кліків.</p>
     </div>
     <div class="case-block">
-     <h4>SERVICES & PRICES</h4>
-     <p>Наочний прайс-лист із деталізацією послуг, тривалості сеансів та вартості. Зручний перегляд на будь-якому пристрої.</p>
+     <h4 data-i18n="barb_c2h">SERVICES & PRICES</h4>
+     <p data-i18n="barb_c2p">Наочний прайс-лист із деталізацією послуг, тривалості сеансів та вартості. Зручний перегляд на будь-якому пристрої.</p>
     </div>
     <div class="case-block">
-     <h4>PREMIUM UI/UX</h4>
-     <p>Стильний темний дизайн у сучасній стилістиці, плавні анімації появи елементів та мікро-взаємодій при виборі карт.</p>
+     <h4 data-i18n="barb_c3h">PREMIUM UI/UX</h4>
+     <p data-i18n="barb_c3p">Стильний темний дизайн у сучасній стилістиці, плавні анімації появи елементів та мікро-взаємодій при виборі карт.</p>
     </div>
     <div class="case-block">
-     <h4>PERFORMANCE</h4>
-     <p>Миттєве завантаження завдяки React 19 та Vite, повна адаптивність під мобільні пристрої та хостинг на Vercel CDN.</p>
+     <h4 data-i18n="barb_c4h">PERFORMANCE</h4>
+     <p data-i18n="barb_c4p">Миттєве завантаження завдяки React 19 та Vite, повна адаптивність під мобільні пристрої та хостинг на Vercel CDN.</p>
     </div>
    </div>
    <div class="feature-list">
-    <div><span>01</span><b>Онлайн-запис</b><small>Вибір послуг, майстрів, дати та зручного часу.</small></div>
-    <div><span>02</span><b>Преміум UI/UX</b><small>Темний концептуальний дизайн та продумана типографіка.</small></div>
-    <div><span>03</span><b>Мікро-анімації</b><small>Framer Motion інтерактивність та ефекти залучення.</small></div>
-    <div><span>04</span><b>100% Адаптивність</b><small>Ідеальний вигляд на смартфонах, планшетах та ПК.</small></div>
-    <div><span>05</span><b>Максимальна швидкість</b><small>React 19 + Vite для високої продуктивності.</small></div>
-    <div><span>06</span><b>Фідбек та підтвердження</b><small>Анімація конфетті при успішному оформленні запису.</small></div>
+    <div><span>01</span><b data-i18n="barb_f1b">Онлайн-запис</b><small data-i18n="barb_f1s">Вибір послуг, майстрів, дати та зручного часу.</small></div>
+    <div><span>02</span><b data-i18n="barb_f2b">Преміум UI/UX</b><small data-i18n="barb_f2s">Темний концептуальний дизайн та продумана типографіка.</small></div>
+    <div><span>03</span><b data-i18n="barb_f3b">Мікро-анімації</b><small data-i18n="barb_f3s">Framer Motion інтерактивність та ефекти залучення.</small></div>
+    <div><span>04</span><b data-i18n="barb_f4b">100% Адаптивність</b><small data-i18n="barb_f4s">Ідеальний вигляд на смартфонах, планшетах та ПК.</small></div>
+    <div><span>05</span><b data-i18n="barb_f5b">Максимальна швидкість</b><small data-i18n="barb_f5s">React 19 + Vite для високої продуктивності.</small></div>
+    <div><span>06</span><b data-i18n="barb_f6b">Фідбек та підтвердження</b><small data-i18n="barb_f6s">Анімація конфетті при успішному оформленні запису.</small></div>
    </div>
   </article>
 
   <article class="featured reveal" style="margin-top:40px">
    <div class="featured-top">
     <div class="featured-copy">
-     <div class="eyebrow">03 / GROOMING ATELIER</div>
+      <div class="eyebrow" data-i18n="mokko_eyebrow">03 / ГРУМІНГ АТЕЛЬЄ</div>
      <h3>MOK<span>KO</span></h3>
-     <p class="desc">Приватне грумінг-ательє для собак у Києві. Преміальний сайт з теракотовою палітрою, інтерактивною картою OpenStreetMap, анімованим навбаром та формою онлайн-запису.</p>
+     <p class="desc" data-i18n="mokko_desc">Приватне грумінг-ательє для собак у Києві. Преміальний сайт з теракотовою палітрою, інтерактивною картою OpenStreetMap, анімованим навбаром та формою онлайн-запису.</p>
 
      <div class="stats">
-      <div class="stat"><strong>7</strong><span>SECTIONS</span></div>
+      <div class="stat"><strong>7</strong><span data-i18n="mokko_s1">SECTIONS</span></div>
       <div class="stat"><strong>React 19</strong><span>STACK</span></div>
-      <div class="stat"><strong>Leaflet</strong><span>MAPS</span></div>
+      <div class="stat"><strong>Leaflet</strong><span data-i18n="mokko_s3">MAPS</span></div>
      </div>
 
      <div class="tags">
@@ -339,69 +388,66 @@ footer span{color:var(--acid)}
      </div>
 
      <div style="margin-top:24px">
-      <a class="btn primary" href="https://grooming-tawny.vercel.app" target="_blank" rel="noopener noreferrer">ПОКЛАЦАТИ DEMO ↗</a>
+      <a class="btn primary" href="https://grooming-tawny.vercel.app" target="_blank" rel="noopener noreferrer" data-i18n="mokko_btn">ПОКЛАЦАТИ DEMO ↗</a>
      </div>
     </div>
 
     <div class="project-gallery aspect-16-9" aria-label="MOKKO screenshots">
      <div class="gallery-counter"><span id="mokkoGalleryCurrent">01</span> / <span id="mokkoGalleryTotal">04</span></div>
      <div class="gallery-track" id="mokkoGalleryTrack">
-       <img src="assets/mokko_hero.png" alt="MOKKO — головний екран" loading="eager">
-       <img src="assets/mokko_services.png" alt="MOKKO — меню догляду та ритуали" loading="lazy">
-       <img src="assets/mokko_beforeafter.png" alt="MOKKO — галерея до/після" loading="lazy">
-       <img src="assets/mokko_pricing.png" alt="MOKKO — прайс та пакети" loading="lazy">
+       <img src="assets/mokko_hero.png" alt="MOKKO" loading="eager">
+       <img src="assets/mokko_services.png" alt="MOKKO" loading="lazy">
+       <img src="assets/mokko_beforeafter.png" alt="MOKKO" loading="lazy">
+       <img src="assets/mokko_pricing.png" alt="MOKKO" loading="lazy">
      </div>
-     <button class="gallery-arrow prev" id="mokkoGalleryPrev" aria-label="Попередній скріншот">‹</button>
-     <button class="gallery-arrow next" id="mokkoGalleryNext" aria-label="Наступний скріншот">›</button>
+     <button class="gallery-arrow prev" id="mokkoGalleryPrev">‹</button>
+     <button class="gallery-arrow next" id="mokkoGalleryNext">›</button>
      <div class="gallery-dots" id="mokkoGalleryDots"></div>
     </div>
    </div>
 
    <div class="featured-bottom">
     <div class="case-block">
-     <h4>TERRACOTTA DESIGN</h4>
-     <p>Унікальна тёпла палітра terracotta + warm slate замість шаблонного dark+gold. Створює відчуття справжнього ательє, а не AI-шаблону.</p>
+     <h4 data-i18n="mokko_c1h">TERRACOTTA DESIGN</h4>
+     <p data-i18n="mokko_c1p">Унікальна тёпла палітра terracotta + warm slate замість шаблонного dark+gold. Створює відчуття справжнього ательє, а не AI-шаблону.</p>
     </div>
     <div class="case-block">
-     <h4>INTERACTIVE MAP</h4>
-     <p>Інтерактивна карта OpenStreetMap через Leaflet з Ctrl+Scroll зумом, кастомним маркером та dark-стилем CartoDB.</p>
+     <h4 data-i18n="mokko_c2h">INTERACTIVE MAP</h4>
+     <p data-i18n="mokko_c2p">Інтерактивна карта OpenStreetMap через Leaflet з Ctrl+Scroll зумом, кастомним маркером та dark-стилем CartoDB.</p>
     </div>
     <div class="case-block">
-     <h4>FULLSCREEN MOBILE NAV</h4>
-     <p>Мобільне меню-оверлей з великими serif-літерами та анімованою появою кожного пункту. Мінімалістичний хедер при скролі.</p>
+     <h4 data-i18n="mokko_c3h">FULLSCREEN MOBILE NAV</h4>
+     <p data-i18n="mokko_c3p">Мобільне меню-оверлей з великими serif-літерами та анімованою появою кожного пункту. Мінімалістичний хедер при скролі.</p>
     </div>
     <div class="case-block">
-     <h4>BOOKING FLOW</h4>
-     <p>Багатоетапна форма запису з вибором послуги, розміру собаки, дати та часу. Валідація та мок-сабміт з підтвердженням.</p>
+     <h4 data-i18n="mokko_c4h">BOOKING FLOW</h4>
+     <p data-i18n="mokko_c4p">Багатоетапна форма запису з вибором послуги, розміру собаки, дати та часу. Валідація та мок-сабміт з підтвердженням.</p>
     </div>
    </div>
    <div class="feature-list">
-    <div><span>01</span><b>Теракотова палітра</b><small>Warm slate + terracotta замість шаблонного dark+gold.</small></div>
-    <div><span>02</span><b>OpenStreetMap</b><small>Leaflet з Ctrl+Scroll зумом та dark-стилем.</small></div>
-    <div><span>03</span><b>Повноекранне меню</b><small>Fullscreen overlay з анімацією появи на мобілці.</small></div>
-    <div><span>04</span><b>Онлайн-запис</b><small>Форма з вибором послуги, розміру, дати та часу.</small></div>
-    <div><span>05</span><b>Слайдер До/Після</b><small>One-at-a-time gallery з arrow-навігацією.</small></div>
-    <div><span>06</span><b>Фіксована стрілка</b><small>Scroll-to-top з'являється після хедера.</small></div>
+    <div><span>01</span><b data-i18n="mokko_f1b">Теракотова палітра</b><small data-i18n="mokko_f1s">Warm slate + terracotta замість шаблонного dark+gold.</small></div>
+    <div><span>02</span><b>OpenStreetMap</b><small data-i18n="mokko_f2s">Leaflet з Ctrl+Scroll зумом та dark-стилем.</small></div>
+    <div><span>03</span><b data-i18n="mokko_f3b">Повноекранне меню</b><small data-i18n="mokko_f3s">Fullscreen overlay з анімацією появи на мобілці.</small></div>
+    <div><span>04</span><b data-i18n="mokko_f4b">Онлайн-запис</b><small data-i18n="mokko_f4s">Форма з вибором послуги, розміру, дати та часу.</small></div>
+    <div><span>05</span><b data-i18n="mokko_f5b">Слайдер До/Після</b><small>One-at-a-time gallery з arrow-навігацією.</small></div>
+    <div><span>06</span><b data-i18n="mokko_f6b">Фіксована стрілка</b><small>Scroll-to-top з'являється після хедера.</small></div>
    </div>
   </article>
 
- <div class="other">
-  <article class="mini reveal"><small>04 / SMALLER BUILD</small><span class="badge">AUTOMATION</span><h3>Telegram Storage</h3><p>Файлове сховище та автоматизація роботи з файлами через Telegram.</p></article>
-   <article class="mini reveal"><small>05 / EXPERIMENTAL</small><span class="badge">BOT</span><h3>Rust Monitor</h3><p>Моніторинг і сповіщення про зміни та wipe на Rust-серверах.</p></article>
-  </div>
 </section>
 
 <section id="pricing">
- <div class="section-head"><div><div class="num">03 / PRICING</div><h2 class="title">pricing.</h2></div><div class="sub">START / BUSINESS / CUSTOM</div></div>
+ <div class="section-head"><div><div class="num" data-i18n="pricing_num">04 / ЦІНИ</div><h2 class="title" data-i18n="pricing_title">ціни.</h2></div><div class="sub" data-i18n="pricing_sub">СТАРТ / БІЗНЕС / ІНДИВІДУАЛЬНО</div></div>
  <div class="pricing">
-  <div class="price reveal"><h3>START</h3><div class="amount">від 2k <span>₴</span></div><ul><li>Простий Telegram-бот</li><li>Команди та кнопки</li><li>Базова логіка</li><li>API інтеграція</li></ul><a class="btn" href="https://t.me/laska069" target="_blank">ОБГОВОРИТИ →</a></div>
-  <div class="price feature reveal"><h3>BUSINESS</h3><div class="amount">від 5k <span>₴</span></div><ul><li>Складний Telegram-бот</li><li>База даних</li><li>Адмін-панель</li><li>API / CRM</li><li>Автоматизація</li></ul><a class="btn primary" href="https://t.me/laska069" target="_blank">ОБГОВОРИТИ →</a></div>
-  <div class="price reveal"><h3>CUSTOM</h3><div class="amount">? <span>₴</span></div><ul><li>AI / WebApp</li><li>Складні інтеграції</li><li>Власна система</li><li>MVP / Startup</li><li>Індивідуальна оцінка</li></ul><a class="btn" href="https://t.me/laska069" target="_blank">ЗАПИТАТИ ЦІНУ →</a></div>
- </div>
+  <div class="price reveal"><h3>START</h3><div class="amount">від 2k <span>₴</span></div><ul><li data-i18n="price1_l1">Простий Telegram-бот</li><li data-i18n="price1_l2">Команди та кнопки</li><li data-i18n="price1_l3">Базова логіка</li><li data-i18n="price1_l4">API інтеграція</li></ul><a class="btn" href="https://t.me/laska069" target="_blank" data-i18n="price_btn">ОБГОВОРИТИ →</a></div>
+  <div class="price feature reveal"><h3>BUSINESS</h3><div class="amount">від 5k <span>₴</span></div><ul><li data-i18n="price2_l1">Складний Telegram-бот</li><li data-i18n="price2_l2">База даних</li><li data-i18n="price2_l3">Адмін-панель</li><li data-i18n="price2_l4">API / CRM</li><li data-i18n="price2_l5">Автоматизація</li></ul><a class="btn primary" href="https://t.me/laska069" target="_blank" data-i18n="price_btn">ОБГОВОРИТИ →</a></div>
+  <div class="price reveal"><h3>CUSTOM</h3><div class="amount">? <span>₴</span></div><ul><li data-i18n="price3_l1">AI / WebApp</li><li data-i18n="price3_l2">Складні інтеграції</li><li data-i18n="price3_l3">Власна система</li><li data-i18n="price3_l4">MVP / Startup</li><li data-i18n="price3_l5">Індивідуальна оцінка</li></ul><a class="btn" href="https://t.me/laska069" target="_blank" data-i18n="price_btn2">ЗАПИТАТИ ЦІНУ →</a></div>
+  </div>
+  <p style="text-align:center;color:#555;font-size:10px;margin-top:20px;line-height:1.8" data-i18n="pricing_offer">Для першого клієнта — знижка або оплата після здачі. Обговоримо комфортні умови.</p>
 </section>
 
 <section>
- <div class="section-head"><div><div class="num">04 / STACK</div><h2 class="title">stack.</h2></div></div>
+ <div class="section-head"><div><div class="num" data-i18n="stack_num">05 / СТЕК</div><h2 class="title" data-i18n="stack_title">стек.</h2></div></div>
  <div class="skills">
   <div>
    <div class="skill"><div class="skillhead"><span>PYTHON</span><span>90%</span></div><div class="bar"><div class="fill" style="width:90%"></div></div></div>
@@ -417,37 +463,40 @@ footer span{color:var(--acid)}
 </section>
 
 <section>
- <div class="section-head"><div><div class="num">05 / SYSTEM</div><h2 class="title">terminal.</h2></div></div>
+ <div class="section-head"><div><div class="num" data-i18n="term_num">06 / СИСТЕМА</div><h2 class="title" data-i18n="term_title">термінал.</h2></div></div>
  <div class="terminal reveal">
   <div class="termhead"><span class="tdot"></span><span class="tdot"></span><span class="tdot"></span><span class="termname">laska069@localhost:~</span></div>
   <div class="termbody">
    <div><span class="green">laska069@dev</span>:~$ <span class="white">whoami</span></div>
-   <div>developer / automation / digital products</div><br>
+   <div data-i18n="term_whoami">developer / web / automation</div><br>
    <div><span class="green">laska069@dev</span>:~$ <span class="white">status</span></div>
-   <div><span class="green">● ONLINE</span> — accepting new projects</div><br>
+   <div><span class="green">● ONLINE</span> — <span data-i18n="term_status">приймаю нові проєкти</span></div><br>
    <div><span class="green">laska069@dev</span>:~$ <span class="white">contact</span></div>
-   <div>telegram → @laska069</div><br>
+   <div>telegram → @laska069 &nbsp;|&nbsp; email → laska069@proton.me</div><br>
    <div><span class="green">laska069@dev</span>:~$ <span class="cursor"></span></div>
   </div>
  </div>
 </section>
 
 <section>
- <div class="section-head"><div><div class="num">06 / WORKFLOW</div><h2 class="title">process.</h2></div></div>
+ <div class="section-head"><div><div class="num" data-i18n="process_num">07 / ПРОЦЕС</div><h2 class="title" data-i18n="process_title">процес.</h2></div></div>
  <div class="process">
-  <div class="step reveal"><b>01</b><h3>IDEA</h3><p>Обговорюємо задачу, цілі, функціонал та бюджет.</p></div>
-  <div class="step reveal"><b>02</b><h3>BUILD</h3><p>Створюю дизайн, логіку та функціонал продукту.</p></div>
-  <div class="step reveal"><b>03</b><h3>TEST</h3><p>Перевіряю сценарії, тестую систему та виправляю баги.</p></div>
-  <div class="step reveal"><b>04</b><h3>DEPLOY</h3><p>Запускаємо продукт та передаю його вам.</p></div>
+  <div class="step reveal"><b>01</b><h3>IDEA</h3><p data-i18n="step1">Обговорюємо задачу, цілі, функціонал та бюджет.</p></div>
+  <div class="step reveal"><b>02</b><h3>BUILD</h3><p data-i18n="step2">Створюю дизайн, логіку та функціонал продукту.</p></div>
+  <div class="step reveal"><b>03</b><h3>TEST</h3><p data-i18n="step3">Перевіряю сценарії, тестую систему та виправляю баги.</p></div>
+  <div class="step reveal"><b>04</b><h3>DEPLOY</h3><p data-i18n="step4">Запускаємо продукт та передаю його вам.</p></div>
  </div>
 </section>
 
 <section id="contact" class="contact">
  <div class="contact-inner reveal">
-  <div class="num">07 / CONTACT</div>
-  <h2>HAVE AN<br><span class="acid">IDEA?</span></h2>
-  <p>Є ідея сайту, лендінгу, Telegram-бота, автоматизації або власного цифрового продукту? Напиши мені — обговоримо задачу та знайдемо оптимальне рішення.</p>
-  <a class="telegram" href="https://t.me/laska069" target="_blank">@laska069 →</a>
+  <div class="num" data-i18n="contact_num">08 / КОНТАКТИ</div>
+  <h2><span data-i18n="contact_h2a">Є ІДЕЯ?</span><br><span class="acid" data-i18n="contact_h2b">ПИШІТЬ.</span></h2>
+  <p data-i18n="contact_p">Є ідея сайту, лендінгу, Telegram-бота, автоматизації або власного цифрового продукту? Напиши мені — обговоримо задачу та знайдемо оптимальне рішення.</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+   <a class="telegram" href="https://t.me/laska069" target="_blank">@laska069 →</a>
+   <a class="telegram" href="mailto:laska069@proton.me" style="background:#222;color:#888">laska069@proton.me →</a>
+  </div>
  </div>
 </section>
 
@@ -455,81 +504,195 @@ footer span{color:var(--acid)}
 
 <footer>
  <div>© 2026 <span>laska069</span></div>
-  <div>WEB / AUTOMATION / CODE</div>
+  <div data-i18n="footer">WEB / AUTOMATION / CODE</div>
 </footer>
 
 <script>
+/* ═══════════════════════════════════════════
+   LANGUAGE SWITCHER
+   ═══════════════════════════════════════════ */
+const T={
+uk:{
+ nav_about:"/про мене",nav_services:"/послуги",nav_work:"/роботи",nav_pricing:"/ціни",nav_contact:"/контакти",
+ hero_status:"ПРИЙМАЮ НОВІ ПРОЄКТИ",hero_title:"Developer / Web / Automation.",hero_desc:"Створюю сайти, лендінги, Telegram-ботів, AI-рішення та автоматизацію для бізнесу — від ідеї та MVP до готової системи.",hero_btn1:"НАПИСАТИ В TELEGRAM",hero_btn2:"ПЕРЕГЛЯНУТИ РОБОТИ →",
+ about_num:"01 / ABOUT",about_title:"про мене.",about_p1:"Розробник з фокусом на веб, автоматизацію та Telegram-ботів. Працюю з Python, JavaScript, React, API та AI. Кожен проєкт — від першого скрипта до повноцінного продукту з нуля.",about_p2:"Починав з автоматизації рутинних задач для себе — парсинг, боти, інтеграції. Зрозумів, що це працює, і почав робити для клієнтів. Зараз створюю рішення, які економлять час і гроші: від простих Telegram-ботів до складних веб-додатків з базами даних та адмінками.",
+ services_num:"02 / ПОСЛУГИ",services_title:"послуги.",services_sub:"ЦИФРОВІ РІШЕННЯ / АВТОМАТИЗАЦІЯ",
+ svc1:"Боти для бізнесу, заявок, замовлень, підтримки, бронювання та автоматизації.",svc2:"AI-боти, інтеграція моделей, обробка інформації та автоматизація повторюваних задач.",svc3:"CRM, Google Sheets, платежі, REST API та інтеграції зі сторонніми сервісами.",svc4:"Landing pages, сайти-візитки, WebApps та кастомні інтерфейси.",svc5:"Парсинг, моніторинг, обробка даних та автоматизація рутинних процесів.",svc6:"Швидке створення MVP та прототипів для перевірки бізнес-ідей.",
+ work_num:"03 / РОБОТИ",work_title:"обрані роботи.",work_sub:"РЕАЛЬНИЙ ПРОЄКТ / КЕЙС",
+ prix_eyebrow:"01 / ФЛАГМАНСЬКИЙ ПРОЄКТ",prix_desc:"Платформа автоматизованого моніторингу та пошуку товарів у Telegram. Збирає товари з каналів, структурує їх та формує єдиний каталог.",prix_s1:"PRODUCTS",prix_s2:"CHANNELS",prix_s3:"UPDATES",prix_btn:"ЗАПИТАТИ ДОСТУП ↗",
+ prix_c1h:"ЩО ТАКЕ PRIX?",prix_c1p:"PRIX Parser — це повноцінний каталог товарів, який автоматично збирає та структурує позиції з Telegram-каналів. Користувач отримує одне місце для пошуку замість постійного перегляду десятків каналів.",prix_c2h:"ПОШУК ТА ВІДКРИТТЯ",prix_c2p:"У системі є пошук по товарах, сортування за датою та ціною, бренди й категорії. Нові позиції регулярно потрапляють у каталог, тому користувач може швидко знаходити потрібні речі.",prix_c3h:"ПРОФІЛЬ КОРИСТУВАЧА",prix_c3p:"Профіль зберігає історію переглядів та обране. Користувач може змінювати ім'я й аватар, повертатися до переглянутих товарів та збирати власну добірку.",prix_c4h:"ПОРІВНЯННЯ ТА КОНТАКТ",prix_c4p:"Товари можна порівнювати між собою, а з картки одразу перейти до продавця: написати продавцю або відкрити оригінальний пост у Telegram-каналі.",
+ prix_f1b:"Автоматичний збір",prix_f1s:"Парсинг товарів із підключених Telegram-каналів.",prix_f2b:"Єдиний каталог",prix_f2s:"Фотографії, назви, ціни, бренди та категорії в одному інтерфейсі.",prix_f3b:"Персональний профіль",prix_f3s:"Аватар, ім'я, історія переглядів та обране.",prix_f4b:"Порівняння",prix_f4s:"Зручне зіставлення кількох товарів перед покупкою.",prix_f5b:"Продавець у два кліки",prix_f5s:"«Написати продавцю» та «Переглянути пост в каналі».",prix_f6b:"Адмін-панель",prix_f6s:"Керування каналами та контентом системи.",
+ barb_eyebrow:"02 / ВЕБ-ДОДАТОК",barb_desc:"Сучасний сайт-візитка та вебдодаток для барбершопа з вибором послуг, майстрів, онлайн-записом, кастомними анімаціями та інтерактивними підтвердженнями дій.",barb_s1:"RESPONSIVE",barb_s3:"SPEED",barb_btn:"ПОКЛАЦАТИ DEMO ↗",
+ barb_c1h:"ОНЛАЙН-ЗАПИС",barb_c1p:"Інтерактивна форма для зручного онлайн-запису: вибір послуги, бажаного майстра, дати та часу візиту у декілька кліків.",barb_c2h:"ПОСЛУГИ ТА ЦІНИ",barb_c2p:"Наочний прайс-лист із деталізацією послуг, тривалості сеансів та вартості. Зручний перегляд на будь-якому пристрої.",barb_c3h:"ПРЕМІУМ UI/UX",barb_c3p:"Стильний темний дизайн у сучасній стилістиці, плавні анімації появи елементів та мікро-взаємодій при виборі карт.",barb_c4h:"ПРОДУКТИВНІСТЬ",barb_c4p:"Миттєве завантаження завдяки React 19 та Vite, повна адаптивність під мобільні пристрої та хостинг на Vercel CDN.",
+ barb_f1b:"Онлайн-запис",barb_f1s:"Вибір послуг, майстрів, дати та зручного часу.",barb_f2b:"Преміум UI/UX",barb_f2s:"Темний концептуальний дизайн та продумана типографіка.",barb_f3b:"Мікро-анімації",barb_f3s:"Framer Motion інтерактивність та ефекти залучення.",barb_f4b:"100% Адаптивність",barb_f4s:"Ідеальний вигляд на смартфонах, планшетах та ПК.",barb_f5b:"Максимальна швидкість",barb_f5s:"React 19 + Vite для високої продуктивності.",barb_f6b:"Фідбек та підтвердження",barb_f6s:"Анімація конфетті при успішному оформленні запису.",
+ mokko_eyebrow:"03 / ГРУМІНГ АТЕЛЬЄ",mokko_desc:"Приватне грумінг-ательє для собак у Києві. Преміальний сайт з теракотовою палітрою, інтерактивною картою OpenStreetMap, анімованим навбаром та формою онлайн-запису.",mokko_s1:"SECTIONS",mokko_s3:"MAPS",mokko_btn:"ПОКЛАЦАТИ DEMO ↗",
+ mokko_c1h:"ТЕРАКОТОВИЙ ДИЗАЙН",mokko_c1p:"Унікальна тёпла палітра terracotta + warm slate замість шаблонного dark+gold. Створює відчуття справжнього ательє, а не AI-шаблону.",mokko_c2h:"ІНТЕРАКТИВНА КАРТА",mokko_c2p:"Інтерактивна карта OpenStreetMap через Leaflet з Ctrl+Scroll зумом, кастомним маркером та dark-стилем CartoDB.",mokko_c3h:"ПОВНОЕКРАННЕ МЕНЮ",mokko_c3p:"Мобільне меню-оверлей з великими serif-літерами та анімованою появою кожного пункту. Мінімалістичний хедер при скролі.",mokko_c4h:"ФОРМА ЗАПИСУ",mokko_c4p:"Багатоетапна форма запису з вибором послуги, розміру собаки, дати та часу. Валідація та мок-сабміт з підтвердженням.",
+ mokko_f1b:"Теракотова палітра",mokko_f1s:"Warm slate + terracotta замість шаблонного dark+gold.",mokko_f2s:"Leaflet з Ctrl+Scroll зумом та dark-стилем.",mokko_f3b:"Повноекранне меню",mokko_f3s:"Fullscreen overlay з анімацією появи на мобілці.",mokko_f4b:"Онлайн-запис",mokko_f4s:"Форма з вибором послуги, розміру, дати та часу.",mokko_f5b:"Слайдер До/Після",mokko_f6b:"Фіксована стрілка",
+ pricing_num:"04 / ЦІНИ",pricing_title:"ціни.",pricing_sub:"СТАРТ / БІЗНЕС / ІНДИВІДУАЛЬНО",
+ price1_l1:"Простий Telegram-бот",price1_l2:"Команди та кнопки",price1_l3:"Базова логіка",price1_l4:"API інтеграція",price_btn:"ОБГОВОРИТИ →",
+ price2_l1:"Складний Telegram-бот",price2_l2:"База даних",price2_l3:"Адмін-панель",price2_l4:"API / CRM",price2_l5:"Автоматизація",
+ price3_l1:"AI / WebApp",price3_l2:"Складні інтеграції",price3_l3:"Власна система",price3_l4:"MVP / Startup",price3_l5:"Індивідуальна оцінка",price_btn2:"ЗАПИТАТИ ЦІНУ →",
+ pricing_offer:"Для першого клієнта — знижка або оплата після здачі. Обговоримо комфортні умови.",
+ stack_num:"05 / СТЕК",stack_title:"стек.",
+ term_num:"06 / СИСТЕМА",term_title:"термінал.",term_whoami:"developer / web / automation",term_status:"приймаю нові проєкти",
+ process_num:"07 / ПРОЦЕС",process_title:"процес.",step1:"Обговорюємо задачу, цілі, функціонал та бюджет.",step2:"Створюю дизайн, логіку та функціонал продукту.",step3:"Перевіряю сценарії, тестую систему та виправляю баги.",step4:"Запускаємо продукт та передаю його вам.",
+ contact_num:"08 / КОНТАКТИ",contact_h2a:"Є ІДЕЯ?",contact_h2b:"ПИШІТЬ.",contact_p:"Є ідея сайту, лендінгу, Telegram-бота, автоматизації або власного цифрового продукту? Напиши мені — обговоримо задачу та знайдемо оптимальне рішення.",
+ footer:"WEB / AUTOMATION / CODE"
+},
+ru:{
+ nav_about:"/обо мне",nav_services:"/услуги",nav_work:"/работы",nav_pricing:"/цены",nav_contact:"/контакты",
+ hero_status:"ПРИНИМАЮ НОВЫЕ ПРОЕКТЫ",hero_title:"Developer / Web / Automation.",hero_desc:"Создаю сайты, лендинги, Telegram-ботов, AI-решения и автоматизацию для бизнеса — от идеи и MVP до готовой системы.",hero_btn1:"НАПИСАТЬ В TELEGRAM",hero_btn2:"ПОСМОТРЕТЬ РАБОТЫ →",
+ about_num:"01 / ОБО МНЕ",about_title:"обо мне.",about_p1:"Разработчик с фокусом на веб, автоматизацию и Telegram-ботов. Работаю с Python, JavaScript, React, API и AI. Каждый проект — от первого скрипта до полноценного продукта с нуля.",about_p2:"Начинал с автоматизации рутинных задач для себя — парсинг, боты, интеграции. Понял, что это работает, и начал делать для клиентов. Сейчас создаю решения, которые экономят время и деньги: от простых Telegram-ботов до сложных веб-приложений с базами данных и админками.",
+ services_num:"02 / УСЛУГИ",services_title:"услуги.",services_sub:"ЦИФРОВЫЕ РЕШЕНИЯ / АВТОМАТИЗАЦИЯ",
+ svc1:"Боты для бизнеса, заявок, заказов, поддержки, бронирования и автоматизации.",svc2:"AI-боты, интеграция моделей, обработка информации и автоматизация повторяющихся задач.",svc3:"CRM, Google Sheets, платежи, REST API и интеграции с сторонними сервисами.",svc4:"Landing pages, сайты-визитки, WebApps и кастомные интерфейсы.",svc5:"Парсинг, мониторинг, обработка данных и автоматизация рутинных процессов.",svc6:"Быстрое создание MVP и прототипов для проверки бизнес-идей.",
+ work_num:"03 / РАБОТЫ",work_title:"избранные работы.",work_sub:"РЕАЛЬНЫЙ ПРОЕКТ / КЕЙС",
+ prix_eyebrow:"01 / ФЛАГМАНСКИЙ ПРОЕКТ",prix_desc:"Платформа автоматизированного мониторинга и поиска товаров в Telegram. Собирает товары из каналов, структурирует их и формирует единый каталог.",prix_s1:"ТОВАРОВ",prix_s2:"КАНАЛОВ",prix_s3:"ОБНОВЛЕНИЙ",prix_btn:"ЗАПРОСИТЬ ДОСТУП ↗",
+ prix_c1h:"ЧТО ТАКОЕ PRIX?",prix_c1p:"PRIX Parser — это полноценный каталог товаров, который автоматически собирает и структурирует позиции из Telegram-каналов. Пользователь получает одно место для поиска вместо постоянного просмотра десятков каналов.",prix_c2h:"ПОИСК И ОТКРЫТИЕ",prix_c2p:"В системе есть поиск по товарам, сортировка по дате и цене, бренды и категории. Новые позиции регулярно попадают в каталог, поэтому пользователь может быстро находить нужные вещи.",prix_c3h:"ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ",prix_c3p:"Профиль сохраняет историю просмотров и избранное. Пользователь может менять имя и аватар, возвращаться к просмотренным товарам и собирать свою подборку.",prix_c4h:"СРАВНЕНИЕ И КОНТАКТ",prix_c4p:"Товары можно сравнивать между собой, а с карточки сразу перейти к продавцу: написать продавцу или открыть оригинальный пост в Telegram-канале.",
+ prix_f1b:"Автоматический сбор",prix_f1s:"Парсинг товаров из подключенных Telegram-каналов.",prix_f2b:"Единый каталог",prix_f2s:"Фотографии, названия, цены, бренды и категории в одном интерфейсе.",prix_f3b:"Персональный профиль",prix_f3s:"Аватар, имя, история просмотров и избранное.",prix_f4b:"Сравнение",prix_f4s:"Удобное сопоставление нескольких товаров перед покупкой.",prix_f5b:"Продавец в два клика",prix_f5s:"«Написать продавцу» и «Посмотреть пост в канале».",prix_f6b:"Админ-панель",prix_f6s:"Управление каналами и контентом системы.",
+ barb_eyebrow:"02 / ВЕБ-ПРИЛОЖЕНИЕ",barb_desc:"Современный сайт-визитка и веб-приложение для барбершопа с выбором услуг, мастеров, онлайн-записью, кастомными анимациями и интерактивными подтверждениями действий.",barb_s1:"АДАПТИВНЫЙ",barb_s3:"СКОРОСТЬ",barb_btn:"ПОСМОТРЕТЬ DEMO ↗",
+ barb_c1h:"ОНЛАЙН-ЗАПИСЬ",barb_c1p:"Интерактивная форма для удобной онлайн-записи: выбор услуги, желаемого мастера, даты и времени визита в несколько кликов.",barb_c2h:"УСЛУГИ И ЦЕНЫ",barb_c2p:"Наглядный прайс-лист с детализацией услуг, длительности сеансов и стоимости. Удобный просмотр на любом устройстве.",barb_c3h:"ПРЕМИУМ UI/UX",barb_c3p:"Стильный темный дизайн в современной стилистике, плавные анимации появления элементов и микро-взаимодействий при выборе карт.",barb_c4h:"ПРОИЗВОДИТЕЛЬНОСТЬ",barb_c4p:"Мгновенная загрузка благодаря React 19 и Vite, полная адаптивность под мобильные устройства и хостинг на Vercel CDN.",
+ barb_f1b:"Онлайн-запись",barb_f1s:"Выбор услуг, мастеров, даты и удобного времени.",barb_f2b:"Премиум UI/UX",barb_f2s:"Темный концептуальный дизайн и продуманная типографика.",barb_f3b:"Микро-анимации",barb_f3s:"Framer Motion интерактивность и эффекты вовлечения.",barb_f4b:"100% Адаптивность",barb_f4s:"Идеальный вид на смартфонах, планшетах и ПК.",barb_f5b:"Максимальная скорость",barb_f5s:"React 19 + Vite для высокой производительности.",barb_f6b:"Фидбек и подтверждение",barb_f6s:"Анимация конфетти при успешном оформлении записи.",
+ mokko_eyebrow:"03 / ГРУМИНГ АТЕЛЬЕ",mokko_desc:"Частное груминг-ателье для собак в Киеве. Премиальный сайт с терракотовой палитрой, интерактивной картой OpenStreetMap, анимированным навбаром и формой онлайн-записи.",mokko_s1:"СЕКЦИЙ",mokko_s3:"КАРТЫ",mokko_btn:"ПОСМОТРЕТЬ DEMO ↗",
+ mokko_c1h:"ТЕРАКОТОВЫЙ ДИЗАЙН",mokko_c1p:"Уникальная теплая палитра terracotta + warm slate вместо шаблонного dark+gold. Создает ощущение настоящего ателье, а не AI-шаблона.",mokko_c2h:"ИНТЕРАКТИВНАЯ КАРТА",mokko_c2p:"Интерактивная карта OpenStreetMap через Leaflet с Ctrl+Scroll зумом, кастомным маркером и dark-стилем CartoDB.",mokko_c3h:"ПОЛНОЭКРАННОЕ МЕНЮ",mokko_c3p:"Мобильное меню-оверлей с большими serif-буквами и анимированным появлением каждого пункта. Минималистичный хедер при скроле.",mokko_c4h:"ФОРМА ЗАПИСИ",mokko_c4p:"Многоэтапная форма записи с выбором услуги, размера собаки, даты и времени. Валидация и мок-сабмит с подтверждением.",
+ mokko_f1b:"Терракотовая палитра",mokko_f1s:"Warm slate + terracotta вместо шаблонного dark+gold.",mokko_f2s:"Leaflet с Ctrl+Scroll зумом и dark-стилем.",mokko_f3b:"Полноэкранное меню",mokko_f3s:"Fullscreen overlay с анимацией появления на мобилке.",mokko_f4b:"Онлайн-запись",mokko_f4s:"Форма с выбором услуги, размера, даты и времени.",mokko_f5b:"Слайдер До/После",mokko_f6b:"Фиксированная стрелка",
+ pricing_num:"04 / ЦЕНЫ",pricing_title:"цены.",pricing_sub:"СТАРТ / БИЗНЕС / ИНДИВИДУАЛЬНО",
+ price1_l1:"Простой Telegram-бот",price1_l2:"Команды и кнопки",price1_l3:"Базовая логика",price1_l4:"API интеграция",price_btn:"ОБСУДИТЬ →",
+ price2_l1:"Сложный Telegram-бот",price2_l2:"База данных",price2_l3:"Админ-панель",price2_l4:"API / CRM",price2_l5:"Автоматизация",
+ price3_l1:"AI / WebApp",price3_l2:"Сложные интеграции",price3_l3:"Своя система",price3_l4:"MVP / Startup",price3_l5:"Индивидуальная оценка",price_btn2:"СПРОСИТЬ ЦЕНУ →",
+ pricing_offer:"Для первого клиента — скидка или оплата после сдачи. Обсудим комфортные условия.",
+ stack_num:"05 / СТЕК",stack_title:"стек.",
+ term_num:"06 / СИСТЕМА",term_title:"терминал.",term_whoami:"developer / web / automation",term_status:"принимаю новые проекты",
+ process_num:"07 / ПРОЦЕСС",process_title:"процесс.",step1:"Обсуждаем задачу, цели, функционал и бюджет.",step2:"Создаю дизайн, логику и функционал продукта.",step3:"Проверяю сценарии, тестирую систему и исправляю баги.",step4:"Запускаю продукт и передаю его вам.",
+ contact_num:"08 / КОНТАКТЫ",contact_h2a:"ЕСТЬ ИДЕЯ?",contact_h2b:"ПИШИТЕ.",contact_p:"Есть идея сайта, лендинга, Telegram-бота, автоматизации или собственного цифрового продукта? Напиши мне — обсудим задачу и найдём оптимальное решение.",
+ footer:"WEB / AUTOMATION / CODE"
+},
+en:{
+ nav_about:"/about",nav_services:"/services",nav_work:"/work",nav_pricing:"/pricing",nav_contact:"/contact",
+ hero_status:"OPEN FOR PROJECTS",hero_title:"Developer / Web / Automation.",hero_desc:"Building websites, landing pages, Telegram bots, AI solutions and business automation — from idea and MVP to a finished product.",hero_btn1:"MESSAGE ON TELEGRAM",hero_btn2:"VIEW WORK →",
+ about_num:"01 / ABOUT",about_title:"about.",about_p1:"Developer focused on web, automation and Telegram bots. Working with Python, JavaScript, React, API and AI. Every project — from the first script to a full product from scratch.",about_p2:"Started by automating routine tasks for myself — parsing, bots, integrations. Realized it works and started doing it for clients. Now creating solutions that save time and money: from simple Telegram bots to complex web apps with databases and admin panels.",
+ services_num:"02 / SERVICES",services_title:"services.",services_sub:"DIGITAL SOLUTIONS / AUTOMATION",
+ svc1:"Business bots for requests, orders, support, booking and automation.",svc2:"AI bots, model integration, data processing and repetitive task automation.",svc3:"CRM, Google Sheets, payments, REST API and third-party service integrations.",svc4:"Landing pages, portfolio sites, WebApps and custom interfaces.",svc5:"Parsing, monitoring, data processing and routine process automation.",svc6:"Fast MVP and prototype creation for business idea validation.",
+ work_num:"03 / WORK",work_title:"selected work.",work_sub:"REAL PROJECT / CASE STUDY",
+ prix_eyebrow:"01 / FLAGSHIP PROJECT",prix_desc:"Automated Telegram product monitoring and search platform. Collects products from channels, structures them and builds a unified catalog.",prix_s1:"PRODUCTS",prix_s2:"CHANNELS",prix_s3:"UPDATES",prix_btn:"REQUEST ACCESS ↗",
+ prix_c1h:"WHAT IS PRIX?",prix_c1p:"PRIX Parser is a full-featured product catalog that automatically collects and structures items from Telegram channels. Users get one search hub instead of browsing dozens of channels.",prix_c2h:"DISCOVERY & SEARCH",prix_c2p:"The system features product search, sorting by date and price, brands and categories. New items regularly appear in the catalog so users can quickly find what they need.",prix_c3h:"USER PROFILE",prix_c3p:"The profile stores browsing history and favorites. Users can change their name and avatar, return to viewed items and build their own collections.",prix_c4h:"COMPARE & CONTACT",prix_c4p:"Products can be compared side by side, and from the card you can immediately contact the seller: send a message or open the original post in a Telegram channel.",
+ prix_f1b:"Auto collection",prix_f1s:"Product parsing from connected Telegram channels.",prix_f2b:"Unified catalog",prix_f2s:"Photos, names, prices, brands and categories in one interface.",prix_f3b:"Personal profile",prix_f3s:"Avatar, name, browsing history and favorites.",prix_f4b:"Comparison",prix_f4s:"Easy side-by-side comparison of multiple products before purchase.",prix_f5b:"Seller in two clicks",prix_f5s:"\"Message seller\" and \"View post in channel\".",prix_f6b:"Admin panel",prix_f6s:"Channel and system content management.",
+ barb_eyebrow:"02 / WEB APPLICATION",barb_desc:"Modern portfolio site and web app for a barbershop with service selection, master profiles, online booking, custom animations and interactive confirmations.",barb_s1:"RESPONSIVE",barb_s3:"SPEED",barb_btn:"VIEW DEMO ↗",
+ barb_c1h:"ONLINE BOOKING",barb_c1p:"Interactive form for easy online booking: choose a service, preferred master, date and time in just a few clicks.",barb_c2h:"SERVICES & PRICES",barb_c2p:"Clear price list with service details, session duration and pricing. Easy browsing on any device.",barb_c3h:"PREMIUM UI/UX",barb_c3p:"Stylish dark design in modern aesthetics, smooth element appearance animations and micro-interactions when selecting cards.",barb_c4h:"PERFORMANCE",barb_c4p:"Instant loading with React 19 and Vite, full mobile responsiveness and Vercel CDN hosting.",
+ barb_f1b:"Online booking",barb_f1s:"Service, master, date and time selection.",barb_f2b:"Premium UI/UX",barb_f2s:"Dark conceptual design and thoughtful typography.",barb_f3b:"Micro-animations",barb_f3s:"Framer Motion interactivity and engagement effects.",barb_f4b:"100% Responsive",barb_f4s:"Perfect look on smartphones, tablets and desktop.",barb_f5b:"Maximum speed",barb_f5s:"React 19 + Vite for high performance.",barb_f6b:"Feedback & confirmation",barb_f6s:"Confetti animation on successful booking completion.",
+ mokko_eyebrow:"03 / GROOMING ATELIER",mokko_desc:"Private dog grooming atelier in Kyiv. Premium website with terracotta palette, interactive OpenStreetMap, animated navbar and online booking form.",mokko_s1:"SECTIONS",mokko_s3:"MAPS",mokko_btn:"VIEW DEMO ↗",
+ mokko_c1h:"TERRACOTTA DESIGN",mokko_c1p:"Unique warm terracotta + warm slate palette instead of template dark+gold. Creates the feel of a real atelier, not an AI template.",mokko_c2h:"INTERACTIVE MAP",mokko_c2p:"Interactive OpenStreetMap via Leaflet with Ctrl+Scroll zoom, custom marker and CartoDB dark style.",mokko_c3h:"FULLSCREEN MOBILE NAV",mokko_c3p:"Mobile menu overlay with large serif letters and animated appearance of each item. Minimalist header on scroll.",mokko_c4h:"BOOKING FLOW",mokko_c4p:"Multi-step booking form with service, dog size, date and time selection. Validation and mock submit with confirmation.",
+ mokko_f1b:"Terracotta palette",mokko_f1s:"Warm slate + terracotta instead of template dark+gold.",mokko_f2s:"Leaflet with Ctrl+Scroll zoom and dark style.",mokko_f3b:"Fullscreen menu",mokko_f3s:"Fullscreen overlay with mobile appearance animation.",mokko_f4b:"Online booking",mokko_f4s:"Form with service, size, date and time selection.",mokko_f5b:"Before/After slider",mokko_f6b:"Fixed arrow",
+ pricing_num:"04 / PRICING",pricing_title:"pricing.",pricing_sub:"START / BUSINESS / CUSTOM",
+ price1_l1:"Simple Telegram bot",price1_l2:"Commands & buttons",price1_l3:"Basic logic",price1_l4:"API integration",price_btn:"DISCUSS →",
+ price2_l1:"Complex Telegram bot",price2_l2:"Database",price2_l3:"Admin panel",price2_l4:"API / CRM",price2_l5:"Automation",
+ price3_l1:"AI / WebApp",price3_l2:"Complex integrations",price3_l3:"Custom system",price3_l4:"MVP / Startup",price3_l5:"Custom estimate",price_btn2:"ASK PRICE →",
+ pricing_offer:"For the first client — discount or payment after delivery. We'll discuss comfortable terms.",
+ stack_num:"05 / STACK",stack_title:"stack.",
+ term_num:"06 / SYSTEM",term_title:"terminal.",term_whoami:"developer / web / automation",term_status:"accepting new projects",
+ process_num:"07 / PROCESS",process_title:"process.",step1:"Discussing the task, goals, features and budget.",step2:"Building the design, logic and product functionality.",step3:"Testing scenarios, checking the system and fixing bugs.",step4:"Launching the product and handing it over to you.",
+ contact_num:"08 / CONTACT",contact_h2a:"GOT AN IDEA?",contact_h2b:"LET'S TALK.",contact_p:"Got an idea for a website, landing page, Telegram bot, automation or a custom digital product? Drop me a message — let's discuss the task and find the optimal solution.",
+ footer:"WEB / AUTOMATION / CODE"
+}
+};
+
+const langBtn=document.getElementById("langBtn");
+const langDropdown=document.getElementById("langDropdown");
+const langSwitcher=document.getElementById("langSwitcher");
+let currentLang=localStorage.getItem("lang")||"uk";
+
+function applyLang(lang){
+ currentLang=lang;
+ localStorage.setItem("lang",lang);
+ document.documentElement.lang=lang;
+ const t=T[lang];
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.getAttribute("data-i18n");
+  if(t[key])el.textContent=t[key];
+ });
+ const labels={uk:"UK",ru:"RU",en:"EN"};
+ langBtn.innerHTML=labels[lang]+" <span class=\"arrow\">▾</span>";
+ document.querySelectorAll(".lang-option").forEach(o=>{
+  o.classList.toggle("active",o.dataset.lang===lang);
+ });
+}
+
+langBtn.addEventListener("click",e=>{
+ e.stopPropagation();
+ langSwitcher.classList.toggle("open");
+});
+
+document.addEventListener("click",()=>langSwitcher.classList.remove("open"));
+
+document.querySelectorAll(".lang-option").forEach(opt=>{
+ opt.addEventListener("click",()=>applyLang(opt.dataset.lang));
+});
+
+applyLang(currentLang);
+
+/* ═══════════════════════════════════════════
+   REVEAL ON SCROLL
+   ═══════════════════════════════════════════ */
 const observer=new IntersectionObserver(entries=>{
  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("show")})
 },{threshold:.12});
 document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 
-/* PRIX Parser gallery
-   Put your screenshots into /assets/ as:
-   prix_1.jpg, prix_2.jpg, ... prix_8.jpg
-*/
-function initGallery(trackId, prevId, nextId, currentId, totalId, dotsId) {
-  const track = document.getElementById(trackId);
-  if (!track) return;
-  const slides = [...track.querySelectorAll("img")];
-  const prev = document.getElementById(prevId);
-  const next = document.getElementById(nextId);
-  const current = document.getElementById(currentId);
-  const total = document.getElementById(totalId);
-  const dots = document.getElementById(dotsId);
-  if (!prev || !next || !current || !total || !dots) return;
-
-  let index = 0;
-  let timer;
-  const delay = 4500;
-
-  total.textContent = String(slides.length).padStart(2, "0");
-
-  slides.forEach((_, i) => {
-    const dot = document.createElement("button");
-    dot.className = "gallery-dot" + (i === 0 ? " active" : "");
-    dot.setAttribute("aria-label", `Слайд ${i + 1}`);
-    dot.addEventListener("click", () => { go(i); restart(); });
-    dots.appendChild(dot);
-  });
-
-  const dotEls = [...dots.children];
-
-  function go(nextIndex) {
-    index = (nextIndex + slides.length) % slides.length;
-    track.style.transform = `translateX(-${index * 100}%)`;
-    current.textContent = String(index + 1).padStart(2, "0");
-    dotEls.forEach((d, i) => d.classList.toggle("active", i === index));
-  }
-
-  function restart() {
-    clearInterval(timer);
-    timer = setInterval(() => go(index + 1), delay);
-  }
-
-  prev.addEventListener("click", () => { go(index - 1); restart(); });
-  next.addEventListener("click", () => { go(index + 1); restart(); });
-
-  const gallery = track.parentElement;
-  gallery.addEventListener("mouseenter", () => clearInterval(timer));
-  gallery.addEventListener("mouseleave", restart);
-
-  let startX = 0;
-  gallery.addEventListener("touchstart", e => startX = e.changedTouches[0].clientX, {passive:true});
-  gallery.addEventListener("touchend", e => {
-    const diff = e.changedTouches[0].clientX - startX;
-    if (Math.abs(diff) > 45) {
-      go(index + (diff < 0 ? 1 : -1));
-      restart();
-    }
-  }, {passive:true});
-
-  restart();
+/* ═══════════════════════════════════════════
+   GALLERY SLIDER
+   ═══════════════════════════════════════════ */
+function initGallery(trackId,prevId,nextId,currentId,totalId,dotsId){
+ const track=document.getElementById(trackId);
+ if(!track)return;
+ const slides=[...track.querySelectorAll("img")];
+ const prev=document.getElementById(prevId);
+ const next=document.getElementById(nextId);
+ const current=document.getElementById(currentId);
+ const total=document.getElementById(totalId);
+ const dots=document.getElementById(dotsId);
+ if(!prev||!next||!current||!total||!dots)return;
+ let index=0,timer;
+ const delay=4500;
+ total.textContent=String(slides.length).padStart(2,"0");
+ slides.forEach((_,i)=>{
+  const dot=document.createElement("button");
+  dot.className="gallery-dot"+(i===0?" active":"");
+  dot.setAttribute("aria-label","Slide "+(i+1));
+  dot.addEventListener("click",()=>{go(i);restart()});
+  dots.appendChild(dot);
+ });
+ const dotEls=[...dots.children];
+ function go(nextIndex){
+  index=(nextIndex+slides.length)%slides.length;
+  track.style.transform="translateX(-"+index*100+"%)";
+  current.textContent=String(index+1).padStart(2,"0");
+  dotEls.forEach((d,i)=>d.classList.toggle("active",i===index));
+ }
+ function restart(){clearInterval(timer);timer=setInterval(()=>go(index+1),delay)}
+ prev.addEventListener("click",()=>{go(index-1);restart()});
+ next.addEventListener("click",()=>{go(index+1);restart()});
+ const gallery=track.parentElement;
+ gallery.addEventListener("mouseenter",()=>clearInterval(timer));
+ gallery.addEventListener("mouseleave",restart);
+ let startX=0;
+ gallery.addEventListener("touchstart",e=>startX=e.changedTouches[0].clientX,{passive:true});
+ gallery.addEventListener("touchend",e=>{
+  const diff=e.changedTouches[0].clientX-startX;
+  if(Math.abs(diff)>45){go(index+(diff<0?1:-1));restart()}
+ },{passive:true});
+ restart();
 }
 
-initGallery("prixGalleryTrack", "galleryPrev", "galleryNext", "galleryCurrent", "galleryTotal", "galleryDots");
-initGallery("barberGalleryTrack", "barberGalleryPrev", "barberGalleryNext", "barberGalleryCurrent", "barberGalleryTotal", "barberGalleryDots");
-initGallery("mokkoGalleryTrack", "mokkoGalleryPrev", "mokkoGalleryNext", "mokkoGalleryCurrent", "mokkoGalleryTotal", "mokkoGalleryDots");
+initGallery("prixGalleryTrack","galleryPrev","galleryNext","galleryCurrent","galleryTotal","galleryDots");
+initGallery("barberGalleryTrack","barberGalleryPrev","barberGalleryNext","barberGalleryCurrent","barberGalleryTotal","barberGalleryDots");
+initGallery("mokkoGalleryTrack","mokkoGalleryPrev","mokkoGalleryNext","mokkoGalleryCurrent","mokkoGalleryTotal","mokkoGalleryDots");
+
+/* ═══════════════════════════════════════════
+   HAMBURGER MENU
+   ═══════════════════════════════════════════ */
+const hamburger=document.getElementById("hamburger");
+const navMenu=document.getElementById("navMenu");
+hamburger.addEventListener("click",()=>{hamburger.classList.toggle("active");navMenu.classList.toggle("open")});
+navMenu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{hamburger.classList.remove("active");navMenu.classList.remove("open")}));
 </script>
 </body>
 </html>
